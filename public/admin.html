@@ -1,1 +1,30 @@
-
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Paneli i administratorit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#a9dcd6;color:#12303a;font:17px/1.5 "Alegreya Sans",system-ui,sans-serif}
+header{background:#0b4654;color:#fff;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}h1{font-size:28px;margin:0}header a{color:#fff;font-weight:700}
+main{max-width:1160px;margin:auto;padding:24px 16px 60px}.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nums div,section{background:#fff;border-radius:8px;padding:18px 22px}.nums b{display:block;font-size:52px;line-height:1.1;color:#c3202f}
+section{margin-top:18px;overflow-x:auto}h2{font-size:22px;margin:0 0 10px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid #cfe6e3;white-space:nowrap}th{border:0;color:#3f5b63}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#tmp{background:#fdeeb8;border-radius:8px;padding:12px 18px;margin:16px 0 0;font-weight:700}#st{margin:14px 0 0;color:#3f5b63}@media(max-width:760px){.nums,.two{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style></head><body><header><h1>Paneli i administratorit</h1><span><a href="/api/backup">Shkarko kopjen e të dhënave</a> &nbsp; <a href="/">Kthehu te website-i</a></span></header><main>
+<div class="nums"><div><b id="n1">–</b>përdorues të loguar tani</div><div><b id="n2">–</b>vizitorë unikë (sipas IP-së)</div><div><b id="n3">–</b>vizita gjithsej</div></div>
+<p id="tmp" hidden>Kujdes: ky server nuk ka disk të përhershëm. Vizitorët, rezultatet dhe ndryshimet fshihen kur riniset. Shkarko kopjen rregullisht.</p>
+<p id="st" role="status"></p>
+<section><h2>Të loguar tani</h2><table id="t1"></table></section>
+<section><h2>Vizitorët</h2><table id="t2"></table></section>
+<div class="two"><section><h2>Rezultatet e kuizeve</h2><table id="t3"></table></section><section><h2>Llogaritë</h2><table id="t4"></table></section></div>
+</main><script>
+const $=i=>document.getElementById(i),SEC={gjuha:'Gjuha shqipe',letersia:'Letërsia',historia:'Historia',kultura:'Kultura'};
+function table(id,heads,rows,empty){const t=$(id);t.replaceChildren();if(!rows.length){t.insertRow().insertCell().textContent=empty;return}
+ const h=t.createTHead().insertRow();heads.forEach(x=>{const c=document.createElement('th');c.textContent=x;h.append(c)});const b=t.createTBody();rows.forEach(r=>{const q=b.insertRow();r.forEach(x=>q.insertCell().textContent=x)})}
+async function load(){try{
+ const r=await fetch('/api/stats');if(r.status===401||r.status===403){location.href='/';return}if(!r.ok)throw 0;const d=await r.json();
+ $('tmp').hidden=!d.temporary;$('n1').textContent=d.online_users;$('n2').textContent=d.unique;$('n3').textContent=d.visits;
+ table('t1',['Përdoruesi','IP','Hyri në','Sinjali i fundit'],d.online.map(x=>[x.user,x.ip,x.start,x.seen]),'Askush nuk është i loguar.');
+ table('t2',['IP','Hera e parë','Hera e fundit','Vizita'],d.visitors.map(x=>[x.ip,x.hera_e_pare,x.hera_e_fundit,x.vizita]),'Ende asnjë vizitor.');
+ table('t3',['Koha','Përdoruesi','Seksioni','Pikët'],d.results.map(x=>[x.koha,x.perdoruesi,SEC[x.seksioni]||x.seksioni,x.gjetur+'/'+x.gjithsej]),'Ende asnjë rezultat.');
+ table('t4',['Përdoruesi','Roli'],d.accounts.map(x=>[x.user,x.role==='admin'?'administrator':'përdorues']),'');
+ $('st').textContent='Përditësuar në '+new Date().toLocaleTimeString('sq')+'. Rifreskohet vetë çdo 5 sekonda.'}catch{$('st').textContent='Serveri nuk përgjigjet. Po provoj përsëri…'}}
+load();setInterval(load,5000);
+</script></body></html>
