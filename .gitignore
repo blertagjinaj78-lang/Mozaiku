@@ -1,0 +1,5 @@
+data/visitors.csv
+data/results.csv
+storage/
+__pycache__/
+*.tmp

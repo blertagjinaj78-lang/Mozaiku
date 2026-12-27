@@ -1,0 +1,46 @@
+MOZAIKU I IDENTITETIT KOMBËTAR – website me server
+
+NISJA
+1. Instalo Python 3.8 ose më të ri (python.org). Nuk duhet asgjë tjetër.
+2. Windows: kliko dy herë start-windows.bat.   Mac/Linux: ./start-mac-linux.sh
+3. Website-i:  http://localhost:8000      Paneli:  http://localhost:8000/admin
+   Nga pajisje të tjera në të njëjtin rrjet: http://IP-JA-E-KOMPJUTERIT:8000
+   Portë tjetër: python server.py 9000
+
+LLOGARITË – data/users.csv (username;password;role)
+   admin = ndryshon website-in dhe sheh panelin.   user = vetëm hyn dhe bën kuizet.
+   Ndryshimet vlejnë menjëherë, pa rinisur serverin.
+   Ndrysho fjalëkalimin "shqip" para se ta vendosësh në internet.
+
+TË DHËNAT – dosja data/ (bëj kopje të saj herë pas here)
+   users.csv      llogaritë, pa enkriptim
+   visitors.csv   një rresht për çdo IP, hera e parë, hera e fundit, vizitat
+   results.csv    rezultatet e kuizeve
+   edits.json     tekstet, pyetjet dhe vendosja e fotove
+   uploads/       fotot e ngarkuara
+   Mos i mbaj skedarët CSV hapur në Excel ndërsa serveri punon, sepse Windows i bllokon.
+
+NDRYSHIMET E BËRA MË PARË TE SKEDARI HTML
+   Hape skedarin HTML, bëj login, shtyp "Shkarko ndryshimet". Pastaj te website-i me server
+   bëj login si admin dhe shtyp "Ngarko ndryshimet".
+
+FOTOT
+   Fotot reale vijnë nga Wikipedia dhe Wikimedia Commons, ndaj shfletuesi i vizitorit duhet të ketë internet.
+   Nëse një foto nuk të pëlqen: login si admin, "Ndrysho" te tema, pastaj "Kërko foto" ose "Ndërro foton".
+   E zgjedhura ruhet te data/uploads/ dhe nuk varet më nga interneti.
+   Shumë foto kërkojnë përmendjen e autorit. Autori lexohet te faqja e fotos në commons.wikimedia.org.
+
+VERSION I RI I FAQES
+   Zëvendëso server.py dhe dosjen public/. MOS e zëvendëso dosjen data/, sepse aty janë të dhënat e tua.
+
+RENDER.COM
+1. Krijo një repository PRIVAT në GitHub dhe ngarko përmbajtjen e kësaj dosjeje (render.yaml duhet të jetë në krye).
+2. Te Render: New > Blueprint > zgjidh repository-n.
+3. Kur kërkohet ADMIN_PASSWORD, shkruaj një fjalëkalim të fortë. Hyn me username "shqip" dhe këtë fjalëkalim.
+4. Paneli: https://EMRI.onrender.com/admin
+Plani falas: serveri fle pas 15 minutash pa vizita dhe të dhënat fshihen. Për t'i ruajtur, shiko render.yaml.
+Ndryshimet e tua si pikënisje: shkarko kopjen nga paneli në kompjuter dhe vendos data/edits.json e data/uploads/
+te repository. Me disk, këto merren vetëm herën e parë, kur disku është bosh.
+
+PAS NJË PROXY TËND (p.sh. nginx)
+   Nise me TRUST_PROXY=1. Te Render nuk duhet. Porta lexohet edhe nga variabla PORT.

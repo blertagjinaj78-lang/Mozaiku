@@ -1,0 +1,21 @@
+# Render e lexon vetë këtë skedar: New > Blueprint > zgjidh repository-n.
+services:
+  - type: web
+    name: mozaiku-identitetit
+    runtime: python
+    region: frankfurt
+    plan: free              # FALAS: të dhënat fshihen kur serveri riniset ose fle
+    buildCommand: "true"
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_PASSWORD # Render e kërkon gjatë krijimit; mos e shkruaj këtu
+        sync: false
+# QË TË DHËNAT TË RUHEN (me pagesë): ndrysho "plan: free" në "plan: 0.5c-512mb"
+# dhe hiq shenjën # nga rreshtat më poshtë.
+#      - key: DATA_DIR
+#        value: /opt/render/project/src/storage
+#    disk:
+#      name: te-dhenat
+#      mountPath: /opt/render/project/src/storage
+#      sizeGB: 1
