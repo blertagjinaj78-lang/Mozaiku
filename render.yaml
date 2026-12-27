@@ -1,7 +1,7 @@
 # Render e lexon vetë këtë skedar: New > Blueprint > zgjidh repository-n.
 services:
   - type: web
-    name: mozaiku-identitetit
+    name: mozaiku
     runtime: python
     region: frankfurt
     plan: free              # FALAS: të dhënat fshihen kur serveri riniset ose fle
